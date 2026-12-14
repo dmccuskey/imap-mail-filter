@@ -35,9 +35,9 @@ def load_json(path):
         return json5.load(f)
 
 
-def get_to_addresses(msg):
-    """Collect the addresses in the To header only, lowercased."""
-    return [addr.lower() for _, addr in getaddresses(msg.get_all("To", [])) if addr]
+def get_header_addresses(msg, header):
+    """Collect the addresses in one header (e.g. "To" or "Cc"), lowercased."""
+    return [addr.lower() for _, addr in getaddresses(msg.get_all(header, [])) if addr]
 
 
 def ensure_folders_exist(imap, account_id, folder_map):
@@ -209,8 +209,10 @@ class RuleConfigError(ValueError):
 
 
 # Match fields: each returns the candidate strings for one message.
-# to/to_local use the To header only (see docs/rule-reference.md).
+# to/to_local use the To header only; any_email uses From, To and Cc
+# (see docs/rule-reference.md).
 MATCH_FIELDS = {
+    "any_email": lambda m: [a for a in [m["from_addr"]] + m["to_addresses"] + m["cc_addresses"] if a],
     "to": lambda m: m["to_addresses"],
     "to_local": lambda m: [addr.partition("@")[0] for addr in m["to_addresses"]],
     "from_email": lambda m: [m["from_addr"]],
@@ -384,9 +386,12 @@ def match_field_matches(field, values, message):
     return False
 
 
-def choose_rule(to_addresses, subject, from_addr, from_name, rules_cfg):
+def choose_rule(to_addresses, subject, from_addr, from_name, rules_cfg, cc_addresses=()):
     """
     Unified rule engine with per-account config and match/do structure.
+
+    to_addresses and cc_addresses are the lowercased addresses of the To and
+    Cc headers.
 
     rules_cfg example:
     {
@@ -406,6 +411,7 @@ def choose_rule(to_addresses, subject, from_addr, from_name, rules_cfg):
     """
     message = {
         "to_addresses": list(to_addresses or []),
+        "cc_addresses": list(cc_addresses or []),
         "from_addr": from_addr or "",
         "from_name": from_name or "",
         "subject": subject or "",
@@ -688,8 +694,9 @@ def process_account(account_cfg, folders_for_account, rules_cfg, test_run_id=Non
             log_message(account_id, "IGNORED", msg_ref, subject, dry_run)
             continue
 
-        # Recipients (To header only)
-        to_addresses = get_to_addresses(msg)
+        # Recipients: To for to_*, To and Cc for any_email_*
+        to_addresses = get_header_addresses(msg, "To")
+        cc_addresses = get_header_addresses(msg, "Cc")
 
         # Subject
         # subject = msg.get("Subject", "") or ""
@@ -715,7 +722,8 @@ def process_account(account_cfg, folders_for_account, rules_cfg, test_run_id=Non
             from_addr = ""
 
         # Decide rule
-        rule = choose_rule(to_addresses, subject, from_addr, from_name, rules_cfg)
+        rule = choose_rule(to_addresses, subject, from_addr, from_name, rules_cfg,
+                           cc_addresses=cc_addresses)
         if not rule:
             log_message(account_id, "NO_RULE", msg_ref, subject, dry_run)
             continue

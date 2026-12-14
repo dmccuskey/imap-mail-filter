@@ -19,6 +19,7 @@
   "gmail-personal": {
     "inbox": "INBOX",
     "github_main": "GitHub",
+    "people": "People",
     "promotions": "[Gmail]/Promotions",
     "trash": "[Gmail]/Trash"
   }

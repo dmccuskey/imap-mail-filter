@@ -27,7 +27,7 @@ It currently:
 - unfolds folded headers before matching and logging
 - leaves messages created by the live IMAP tests alone (logged as `IGNORED`)
 - evaluates ordered rules
-- supports the `to_*`, `to_local_*`, `from_email_*`, `from_name_*`, and `subject_*` match fields, each with `_is`, `_contains`, `_starts_with`, and `_ends_with` (recipient fields read the `To` header only)
+- supports the `any_email_*`, `to_*`, `to_local_*`, `from_email_*`, `from_name_*`, and `subject_*` match fields, each with `_is`, `_contains`, `_starts_with`, and `_ends_with` (`to_*` and `to_local_*` read the `To` header only; `any_email_*` reads `From`, `To` and `Cc`)
 - rejects invalid rules (unknown match fields, empty matches) before connecting to any account
 - supports `move`
 - supports `trash` (to the optional `trash` mapping, otherwise the server-advertised `\Trash` mailbox)
@@ -57,7 +57,7 @@ The configuration/history contains several rule features that are not currently 
 
 Possible new match features:
 
-- `cc_*` matchers for the `Cc` header
+- `cc_*` matchers for the `Cc` header alone (`any_email_*` reads `Cc` together with `From` and `To`)
 - configurable AND/OR combination of match values
 
 Before implementation, each feature should be defined in terms of:
@@ -154,7 +154,7 @@ For each account, the tests:
 
 1. create the folders `imap-mail-filter-live-tests/moved` and `imap-mail-filter-live-tests/alt-trash` (with the server's own delimiter and prefix, for example `INBOX.imap-mail-filter-live-tests.moved`), if they do not already exist;
 2. add unread test messages to `INBOX` with IMAP `APPEND`, one per case, each with its own sender, name, recipient, and subject;
-3. run the filter on just those messages and check each message's log line, where it ended up, its `\Seen` flag, that it is not marked `\Deleted`, and, on Gmail, its labels: move, move with `mark_read`, trash to the server's `\Trash` and to a `trash` mapping, delete, `mark_read` alone, a rule with no action, no matching rule, a missing folder mapping, a missing mailbox, MIME-encoded sender names, a dry run, and a normal run that must ignore test messages;
+3. run the filter on just those messages and check each message's log line, where it ended up, its `\Seen` flag, that it is not marked `\Deleted`, and, on Gmail, its labels: move, move with `mark_read`, trash to the server's `\Trash` and to a `trash` mapping, delete, `mark_read` alone, a rule with no action, no matching rule, a missing folder mapping, a missing mailbox, MIME-encoded sender names, an `any_email_*` match on an address only in `Cc`, a dry run, and a normal run that must ignore test messages;
 4. permanently delete the test messages (on Gmail, through Trash), then delete the `imap-mail-filter-live-tests` folders if they are empty.
 
 Test messages have a subject starting `[imap-mail-filter testing only]`, an `X-Imap-Mail-Filter-Test` header holding the run's ID, and a `Message-ID` ending `@imap-mail-filter.invalid`. The tests change or delete a message only after reading that header, and delete only their own empty `imap-mail-filter-live-tests` folders, so real mail and your other folders are never touched. A normal filter run logs test messages as `IGNORED` and leaves them alone, so a cron run cannot interfere with a test in progress. See [ADR 008](decisions/008-live-imap-tests.md).

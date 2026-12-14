@@ -4,13 +4,14 @@
 
 | Field family | Checks | `_is` (exact) | `_contains` | `_starts_with` | `_ends_with` |
 |---|---|---|---|---|---|
+| `any_email_*` | full addresses in the `From`, `To` and `Cc` headers | `any_email_is` | `any_email_contains` | `any_email_starts_with` | `any_email_ends_with` |
 | `to_*` | full addresses in the `To` header | `to_is` | `to_contains` | `to_starts_with` | `to_ends_with` |
 | `to_local_*` | part before `@` of each `To` address | `to_local_is` | `to_local_contains` | `to_local_starts_with` | `to_local_ends_with` |
 | `from_email_*` | sender's email address | `from_email_is` | `from_email_contains` | `from_email_starts_with` | `from_email_ends_with` |
 | `from_name_*` | sender's decoded display name | `from_name_is` | `from_name_contains` | `from_name_starts_with` | `from_name_ends_with` |
 | `subject_*` | decoded subject | `subject_is` | `subject_contains` | `subject_starts_with` | `subject_ends_with` |
 
-These 20 names are the only supported match fields. Matching is case-insensitive. Any other name in `match` is an error that stops the run (see [Invalid Rules](#invalid-rules)).
+These 24 names are the only supported match fields. Matching is case-insensitive. Any other name in `match` is an error that stops the run (see [Invalid Rules](#invalid-rules)).
 
 ## Rule Structure
 
@@ -117,7 +118,7 @@ An empty list, or a list of only empty strings, is an error (see [Invalid Rules]
 
 `to_*` and `to_local_*` read addresses from the message's **`To` header only**.
 
-`Cc`, `Delivered-To`, and `X-Original-To` are not used. A message sent to you only as a Cc, or whose address appears only in delivery headers (for example after forwarding), does not match a `to_*` or `to_local_*` rule on that address.
+`Cc`, `Delivered-To`, and `X-Original-To` are not used. A message sent to you only as a Cc, or whose address appears only in delivery headers (for example after forwarding), does not match a `to_*` or `to_local_*` rule on that address. To match an address in `Cc` as well, use [`any_email_*`](#any-address-fields).
 
 ### Multiple addresses
 
@@ -189,6 +190,37 @@ the display name is `GitHub` and the email address is `noreply@github.com`. `"fr
 ```
 
 A message with no display name has an empty name, so it matches no `from_name_*` value.
+
+## Any-Address Fields
+
+### `any_email_*`
+
+Compares every full address in the `From`, `To` and `Cc` headers. The field matches when **any one** of those addresses matches **any one** value.
+
+Use it for all mail with one person or list, whichever header they are in: mail from them, replies that include them, and mail sent to a group address.
+
+For:
+
+```text
+From: Bob <bob@example.com>
+To: me@example.com
+Cc: Support Team <support-team@example.com>, alice@example.com
+```
+
+each of these matches:
+
+```json5
+"any_email_is": "alice@example.com"           // in Cc
+"any_email_is": "bob@example.com"             // in From
+"any_email_is": "support-team@example.com"    // a group address in Cc
+"any_email_ends_with": "@example.com"         // any of them
+```
+
+One rule with `any_email_is` replaces two rules with the same action, one on `from_email_is` and one on `to_is`, and also catches mail where the address is only in `Cc`.
+
+The headers are fixed: always `From`, `To` and `Cc`. `Bcc`, `Reply-To`, `Sender`, `Delivered-To` and `X-Original-To` are not used. Display names are not matched, and there is no `any_local_*`: compare full addresses, or use `to_local_*` for the `To` header.
+
+`To` or `Cc` usually holds your own address, so a broad value can match nearly every message. For example, `"any_email_ends_with": "@yourdomain.com"` matches all mail sent to you at that domain, not only mail from it. Use `from_email_*` to match only the sender.
 
 ## Subject Fields
 
@@ -375,7 +407,7 @@ Some may become future rule features.
 
 Possible future match features, also not implemented:
 
-- `cc_*` matchers for the `Cc` header
+- `cc_*` matchers for the `Cc` header alone (`any_email_*` reads `Cc` together with `From` and `To`)
 - configurable AND/OR combination of match values
 
 (Exact sender-address matching, once listed here as `from`, is now `from_email_is`.)
