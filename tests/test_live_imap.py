@@ -327,8 +327,8 @@ class LiveServer:
             pass
 
 
-# A test case: (name, rule "do", or None for no rule). "headers" gets its own
-# match below; every other rule matches only its own message by subject.
+# A test case: (name, rule "do", or None for no rule). "headers" and "cc" get
+# their own match below; every other rule matches only its own message by subject.
 BATCHES = {
     "a": [
         ("move", {"move": "moved"}),
@@ -341,6 +341,7 @@ BATCHES = {
         ("nomapping", {"move": "unmapped"}),
         ("nofolder", {"move": "missing"}),
         ("headers", {"mark_read": True}),
+        ("cc", {"mark_read": True}),
     ],
     "b": [("trashmap", {"trash": True})],
     "c": [("drymove", {"move": "moved"}), ("drytrash", {"trash": True}),
@@ -349,6 +350,7 @@ BATCHES = {
 }
 HEADERS_FROM = ("Zoë Tester", "zoe@example.net")
 HEADERS_TO = "mf-live-headers@example.com"
+CC_ADDRESS = ("Live Cc", "mf-live-cc@example.com")
 
 
 class LiveAccountMixin:
@@ -450,6 +452,8 @@ class LiveAccountMixin:
             message = EmailMessage()
             message["From"] = Address(from_name, addr_spec=from_addr)
             message["To"] = HEADERS_TO if case == "headers" else "live-test@example.org"
+            if case == "cc":
+                message["Cc"] = Address(CC_ADDRESS[0], addr_spec=CC_ADDRESS[1])
             message["Subject"] = subject
             message["Date"] = formatdate(localtime=True)
             message["Message-ID"] = message_id
@@ -466,6 +470,8 @@ class LiveAccountMixin:
                     "from_name_is": HEADERS_FROM[0],
                     "from_email_is": HEADERS_FROM[1],
                 }
+            elif case == "cc":
+                match = {**match, "any_email_is": CC_ADDRESS[1]}
             if do is not None:
                 rules["rules"].append({"name": case, "match": match, "do": do})
         if normal_run:
@@ -630,6 +636,10 @@ class LiveAccountMixin:
         # to_local, a MIME-encoded non-ASCII from_name, and from_email all match
         self.assert_matched("headers", "MARKED_READ")
         self.assert_left_in_inbox("headers", seen=True)
+
+    def test_any_email_matches_address_only_in_cc(self):
+        self.assert_matched("cc", "MARKED_READ")
+        self.assert_left_in_inbox("cc", seen=True)
 
     # ---------- batch c: dry run ----------
 

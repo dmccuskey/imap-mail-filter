@@ -116,7 +116,8 @@ For each unseen message:
 IMAP message
      │
      ├── recipients
-     │      └── To header only (not Cc / Delivered-To / X-Original-To)
+     │      ├── To: to_*, to_local_*, any_email_*
+     │      └── Cc: any_email_* only (Delivered-To / X-Original-To unused)
      │
      ├── subject
      │      └── MIME decoded

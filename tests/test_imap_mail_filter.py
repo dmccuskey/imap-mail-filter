@@ -823,9 +823,10 @@ class MarkReadOnlyTests(unittest.TestCase):
 
 class ChooseRuleTests(unittest.TestCase):
 
-    def choose(self, rules_cfg, addresses=(), subject="", from_addr="", from_name=""):
+    def choose(self, rules_cfg, addresses=(), subject="", from_addr="", from_name="", cc=()):
         with redirect_stdout(io.StringIO()):
-            return imap_mail_filter.choose_rule(list(addresses), subject, from_addr, from_name, rules_cfg)
+            return imap_mail_filter.choose_rule(list(addresses), subject, from_addr, from_name,
+                                                rules_cfg, cc_addresses=list(cc))
 
     def test_first_match_wins(self):
         cfg = {"rules": [
@@ -839,6 +840,10 @@ class ChooseRuleTests(unittest.TestCase):
         # (field, value, hit, miss): hit/miss are choose() keyword arguments
         to = lambda *a: {"addresses": list(a)}
         cases = [
+            ("any_email_is", "Alice@Example.com", {"cc": ["alice@example.com"]}, {"cc": ["alice@example.org"]}),
+            ("any_email_contains", "alice@exa", {"from_addr": "alice@example.com"}, {"from_addr": "bob@example.com"}),
+            ("any_email_starts_with", "support-", to("support-team@example.com"), to("my-support-team@example.com")),
+            ("any_email_ends_with", "@example.com", {"cc": ["a@example.com"]}, {"cc": ["a@example.com.au"]}),
             ("to_is", "Shop-Amazon@Example.com", to("shop-amazon@example.com"), to("shop-amazon@example.org")),
             ("to_contains", "amazon@exa", to("shop-amazon@example.com"), to("shop-ebay@example.com")),
             ("to_starts_with", "shop-", to("shop-amazon@example.com"), to("my-shop-amazon@example.com")),
@@ -891,6 +896,28 @@ class ChooseRuleTests(unittest.TestCase):
                 cfg = {"rules": [rule({field: value}, {"move": "x"})]}
                 self.assertIsNotNone(self.choose(cfg, ["a@example.com", "b@example.com"]))
                 self.assertIsNone(self.choose(cfg, ["a@example.com", "c@example.com"]))
+
+    def test_any_email_checks_from_to_and_cc(self):
+        cfg = {"rules": [rule({"any_email_is": "alice@example.com"}, {"move": "x"})]}
+        self.assertIsNotNone(self.choose(cfg, from_addr="alice@example.com"))
+        self.assertIsNotNone(self.choose(cfg, ["me@example.com", "alice@example.com"]))
+        self.assertIsNotNone(self.choose(cfg, ["me@example.com"], cc=["bob@example.com", "alice@example.com"]))
+        self.assertIsNone(self.choose(cfg, ["me@example.com"], from_addr="bob@example.com",
+                                      cc=["carol@example.com"]))
+
+    def test_any_email_list_values_are_ored(self):
+        cfg = {"rules": [rule({"any_email_is": ["alice@example.com", "team@example.com"]}, {"move": "x"})]}
+        self.assertIsNotNone(self.choose(cfg, from_addr="alice@example.com"))
+        self.assertIsNotNone(self.choose(cfg, cc=["team@example.com"]))
+        self.assertIsNone(self.choose(cfg, ["me@example.com"], from_addr="bob@example.com"))
+
+    def test_any_email_ignores_display_names_and_empty_sender(self):
+        cfg = {"rules": [rule({"any_email_contains": "alice"}, {"move": "x"})]}
+        self.assertIsNone(self.choose(cfg, ["me@example.com"], from_name="alice", from_addr=""))
+
+    def test_cc_does_not_affect_to_fields(self):
+        cfg = {"rules": [rule({"to_is": "me@example.com"}, {"move": "x"})]}
+        self.assertIsNone(self.choose(cfg, ["other@example.com"], cc=["me@example.com"]))
 
     def test_list_values_are_ored(self):
         cfg = {"rules": [rule({"subject_contains": ["receipt", "invoice"]}, {"move": "x"})]}
@@ -1038,6 +1065,48 @@ class ToHeaderOnlyTests(unittest.TestCase):
                     self.assertFalse(self.moved(message, match))
 
 
+class AnyEmailHeaderTests(unittest.TestCase):
+    """any_email_* reads From, To and Cc, through process_account."""
+
+    def moved(self, message, match):
+        fake = FakeIMAP({b"7": message})
+        run_account(fake, {"rules": [rule(match, {"move": "shop"})]})
+        return any(c[1] == "COPY" for c in fake.message_calls())
+
+    def test_each_header_matches(self):
+        match = {"any_email_is": "alice@example.com"}
+        messages = {
+            "From": raw_message(to="me@example.com", from_="Alice <Alice@Example.com>"),
+            "To": raw_message(to="Me <me@example.com>, Alice <alice@example.com>"),
+            "Cc": raw_message(to="me@example.com",
+                              headers=[("Cc", "Bob <bob@example.com>, Alice <alice@example.com>")]),
+        }
+        for header, message in messages.items():
+            with self.subTest(header=header):
+                self.assertTrue(self.moved(message, match))
+
+    def test_group_address_in_cc(self):
+        message = raw_message(to="me@example.com", headers=[("Cc", "support-team@example.com")])
+        self.assertTrue(self.moved(message, {"any_email_starts_with": "support-team@"}))
+
+    def test_several_cc_headers_and_folded_cc(self):
+        message = raw_message(to="me@example.com", headers=[
+            ("Cc", "bob@example.com"),
+            ("Cc", "Carol <carol@example.com>,\r\n Alice <alice@example.com>"),
+        ])
+        self.assertTrue(self.moved(message, {"any_email_is": "alice@example.com"}))
+
+    def test_no_cc_header(self):
+        message = raw_message(to="me@example.com")
+        self.assertFalse(self.moved(message, {"any_email_is": "alice@example.com"}))
+
+    def test_other_headers_are_ignored(self):
+        for header in ("Bcc", "Reply-To", "Sender", "Delivered-To", "X-Original-To"):
+            message = raw_message(to="me@example.com", headers=[(header, "alice@example.com")])
+            with self.subTest(header=header):
+                self.assertFalse(self.moved(message, {"any_email_is": "alice@example.com"}))
+
+
 class ValidateRulesTests(unittest.TestCase):
 
     def test_valid_rules_pass(self):
@@ -1063,6 +1132,14 @@ class ValidateRulesTests(unittest.TestCase):
                 cfg = {"rules": [rule({**ANY, "subject_contains": values}, {"move": "x"})]}
                 self.assertEqual(imap_mail_filter.validate_rules(cfg), [
                     "rule #1 'r' has no values for match field 'subject_contains'",
+                ])
+
+    def test_any_email_without_suffix_or_with_local_is_unknown(self):
+        for field in ("any_email", "any_is", "any_local_is", "any_name_is"):
+            with self.subTest(field=field):
+                cfg = {"rules": [rule({field: "x"}, {"move": "x"})]}
+                self.assertEqual(imap_mail_filter.validate_rules(cfg), [
+                    f"rule #1 'r' uses unknown match field '{field}'",
                 ])
 
     def test_unknown_and_empty_fields_both_reported(self):

@@ -2,84 +2,90 @@
 # Replayed offline by tests/test_recorded_imap.py. Scrubbed of the username,
 # host, account ID, and personal mailbox names; review before committing.
 {'server': 'imap',
- 'recorded': '2026-10-14',
+ 'recorded': '2026-12-14',
  'batches': [{'batch': 'a',
-              'test_run_id': 'mft2026101418393701d284xa',
+              'test_run_id': 'mft20261214141336535326xa',
               'dry_run': False,
               'folders': {'moved': 'INBOX.imap-mail-filter-live-tests.moved',
                           'missing': 'INBOX.imap-mail-filter-live-tests.does-not-exist'},
               'rules': {'rules': [{'name': 'move',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa move '},
+                                   'match': {'subject_contains': 'mft20261214141336535326xa move '},
                                    'do': {'move': 'moved'}},
                                   {'name': 'moveread',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'moveread '},
                                    'do': {'move': 'moved', 'mark_read': True}},
                                   {'name': 'trash',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'trash '},
                                    'do': {'trash': True}},
                                   {'name': 'delete',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'delete '},
                                    'do': {'delete': True}},
                                   {'name': 'markread',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'markread '},
                                    'do': {'mark_read': True}},
                                   {'name': 'noaction',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'noaction '},
                                    'do': {}},
                                   {'name': 'nomapping',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'nomapping '},
                                    'do': {'move': 'unmapped'}},
                                   {'name': 'nofolder',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'nofolder '},
                                    'do': {'move': 'missing'}},
                                   {'name': 'headers',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xa '
+                                   'match': {'subject_contains': 'mft20261214141336535326xa '
                                                                  'headers ',
                                              'to_local_is': 'mf-live-headers',
                                              'from_name_is': 'Zoë Tester',
                                              'from_email_is': 'zoe@example.net'},
+                                   'do': {'mark_read': True}},
+                                  {'name': 'cc',
+                                   'match': {'subject_contains': 'mft20261214141336535326xa cc ',
+                                             'any_email_is': 'mf-live-cc@example.com'},
                                    'do': {'mark_read': True}}]},
               'log': ['[test] Connecting to imap.example.com as user@example.com',
                       "[test] Warning: folder 'INBOX.imap-mail-filter-live-tests.does-not-exist' "
                       "(key 'missing') not found or not selectable (status=NO)",
-                      '[test] Found 10 unseen messages',
-                      "[test] MATCHED #1 RULE='move' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa move live test' → "
+                      '[test] Found 11 unseen messages',
+                      "[test] MATCHED #16 RULE='move' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa move live test' → "
                       'INBOX.imap-mail-filter-live-tests.moved',
-                      "[test] MATCHED #2 RULE='moveread' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa moveread live test' → "
+                      "[test] MATCHED #17 RULE='moveread' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa moveread live test' → "
                       'INBOX.imap-mail-filter-live-tests.moved (mark_read)',
                       "[test] Trash mailbox: 'INBOX.Trash' (server \\Trash)",
-                      "[test] MATCHED #3 RULE='trash' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa trash live test' → Trash "
+                      "[test] MATCHED #18 RULE='trash' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa trash live test' → Trash "
                       '(INBOX.Trash)',
-                      "[test] MATCHED #4 RULE='delete' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa delete live test' DELETED",
-                      "[test] MATCHED #5 RULE='markread' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa markread live test' "
+                      "[test] MATCHED #19 RULE='delete' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa delete live test' DELETED",
+                      "[test] MATCHED #20 RULE='markread' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa markread live test' "
                       'MARKED_READ',
-                      "[test] MATCHED #6 RULE='noaction' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa noaction live test' "
+                      "[test] MATCHED #21 RULE='noaction' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa noaction live test' "
                       'NO_ACTION',
-                      "[test] NO_RULE #7 SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa norule live test'",
-                      "[test] MATCHED #8 RULE='nomapping' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa nomapping live test' "
-                      "SKIPPED: no folder mapping for key 'unmapped'",
-                      "[test] MATCHED #9 RULE='nofolder' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa nofolder live test' "
+                      "[test] NO_RULE #22 SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa norule live test'",
+                      "[test] MATCHED #23 RULE='nomapping' SUBJECT='[imap-mail-filter testing "
+                      'only] mft20261214141336535326 mft20261214141336535326xa nomapping live '
+                      "test' SKIPPED: no folder mapping for key 'unmapped'",
+                      "[test] MATCHED #24 RULE='nofolder' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa nofolder live test' "
                       "FAILED: copy to 'INBOX.imap-mail-filter-live-tests.does-not-exist' refused "
                       '(status=NO); left in INBOX',
-                      "[test] MATCHED #10 RULE='headers' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xa headers live test' "
+                      "[test] MATCHED #25 RULE='headers' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa headers live test' "
                       'MARKED_READ',
+                      "[test] MATCHED #26 RULE='cc' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xa cc live test' MARKED_READ",
                       '[test] Done'],
               'exchanges': [('capability',
                              (),
@@ -106,64 +112,64 @@
                              ('NO',
                               [b"[NONEXISTENT] Mailbox doesn't exist: INBOX.imap-mail-filter-live"
                                b'-tests.does-not-exist (0.001 + 0.000 secs).'])),
-                            ('select', ('INBOX', False), ('OK', [b'10'])),
-                            ('select', ('INBOX', False), ('OK', [b'10'])),
+                            ('select', ('INBOX', False), ('OK', [b'11'])),
+                            ('select', ('INBOX', False), ('OK', [b'11'])),
                             ('uid',
-                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft2026101418393701d284xa"'),
-                             ('OK', [b'1 2 3 4 5 6 7 8 9 10'])),
+                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft20261214141336535326xa"'),
+                             ('OK', [b'16 17 18 19 20 21 22 23 24 25 26'])),
                             ('uid',
-                             ('FETCH', b'1', '(BODY.PEEK[])'),
+                             ('FETCH', b'16', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'1 (UID 1 BODY[] {533}',
+                              [(b'1 (UID 16 BODY[] {533}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa mo'
-                                b've live test\r\nDate: Wed, 14 Oct 2026 18:39:41 -0600\r\nMessage'
-                                b'-ID: <mft2026101418393701d284xa.move@imap-mail-filter.invali'
-                                b'd>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\nCont'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa mo'
+                                b've live test\r\nDate: Mon, 14 Dec 2026 14:13:39 -0700\r\nMessage'
+                                b'-ID: <mft20261214141336535326xa.move@imap-mail-filter.invali'
+                                b'd>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\nCont'
                                 b'ent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Enco'
                                 b'ding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-fi'
                                 b"lter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('COPY', b'1', '"INBOX.imap-mail-filter-live-tests.moved"'),
+                             ('COPY', b'16', '"INBOX.imap-mail-filter-live-tests.moved"'),
                              ('OK', [None])),
                             ('uid',
-                             ('STORE', b'1', '+FLAGS', '(\\Deleted)'),
-                             ('OK', [b'1 (UID 1 FLAGS (\\Deleted))'])),
+                             ('STORE', b'16', '+FLAGS', '(\\Deleted)'),
+                             ('OK', [b'1 (UID 16 FLAGS (\\Deleted))'])),
                             ('uid',
-                             ('FETCH', b'2', '(BODY.PEEK[])'),
+                             ('FETCH', b'17', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'2 (UID 2 BODY[] {541}',
+                              [(b'2 (UID 17 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa mo'
-                                b'veread live test\r\nDate: Wed, 14 Oct 2026 18:39:41 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xa.moveread@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa mo'
+                                b'veread live test\r\nDate: Mon, 14 Dec 2026 14:13:40 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xa.moveread@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('STORE', b'2', '+FLAGS', '(\\Seen)'),
-                             ('OK', [b'2 (UID 2 FLAGS (\\Seen))'])),
+                             ('STORE', b'17', '+FLAGS', '(\\Seen)'),
+                             ('OK', [b'2 (UID 17 FLAGS (\\Seen))'])),
                             ('uid',
-                             ('COPY', b'2', '"INBOX.imap-mail-filter-live-tests.moved"'),
+                             ('COPY', b'17', '"INBOX.imap-mail-filter-live-tests.moved"'),
                              ('OK', [None])),
                             ('uid',
-                             ('STORE', b'2', '+FLAGS', '(\\Deleted)'),
-                             ('OK', [b'2 (UID 2 FLAGS (\\Deleted \\Seen))'])),
+                             ('STORE', b'17', '+FLAGS', '(\\Deleted)'),
+                             ('OK', [b'2 (UID 17 FLAGS (\\Deleted \\Seen))'])),
                             ('uid',
-                             ('FETCH', b'3', '(BODY.PEEK[])'),
+                             ('FETCH', b'18', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'3 (UID 3 BODY[] {535}',
+                              [(b'3 (UID 18 BODY[] {535}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa tr'
-                                b'ash live test\r\nDate: Wed, 14 Oct 2026 18:39:42 -0600\r\nMessag'
-                                b'e-ID: <mft2026101418393701d284xa.trash@imap-mail-filter.invalid>'
-                                b'\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\nConten'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa tr'
+                                b'ash live test\r\nDate: Mon, 14 Dec 2026 14:13:40 -0700\r\nMessag'
+                                b'e-ID: <mft20261214141336535326xa.trash@imap-mail-filter.invalid>'
+                                b'\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\nConten'
                                 b't-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Encodi'
                                 b'ng: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-filt'
                                 b"er's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
@@ -183,138 +189,156 @@
                                b'(\\HasNoChildren \\Junk) "." "INBOX.spam"',
                                b'(\\HasNoChildren) "." "Folder-1"',
                                b'(\\HasNoChildren \\Archive) "." "INBOX.Archive"'])),
-                            ('uid', ('COPY', b'3', '"INBOX.Trash"'), ('OK', [None])),
+                            ('uid', ('COPY', b'18', '"INBOX.Trash"'), ('OK', [None])),
                             ('uid',
-                             ('STORE', b'3', '+FLAGS', '(\\Deleted)'),
-                             ('OK', [b'3 (UID 3 FLAGS (\\Deleted))'])),
+                             ('STORE', b'18', '+FLAGS', '(\\Deleted)'),
+                             ('OK', [b'3 (UID 18 FLAGS (\\Deleted))'])),
                             ('uid',
-                             ('FETCH', b'4', '(BODY.PEEK[])'),
+                             ('FETCH', b'19', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'4 (UID 4 BODY[] {537}',
+                              [(b'4 (UID 19 BODY[] {537}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa de'
-                                b'lete live test\r\nDate: Wed, 14 Oct 2026 18:39:42 -0600\r\nMessa'
-                                b'ge-ID: <mft2026101418393701d284xa.delete@imap-mail-filter.invali'
-                                b'd>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\nCont'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa de'
+                                b'lete live test\r\nDate: Mon, 14 Dec 2026 14:13:41 -0700\r\nMessa'
+                                b'ge-ID: <mft20261214141336535326xa.delete@imap-mail-filter.invali'
+                                b'd>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\nCont'
                                 b'ent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Enco'
                                 b'ding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-fi'
                                 b"lter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('STORE', b'4', '+FLAGS', '(\\Deleted)'),
-                             ('OK', [b'4 (UID 4 FLAGS (\\Deleted))'])),
+                             ('STORE', b'19', '+FLAGS', '(\\Deleted)'),
+                             ('OK', [b'4 (UID 19 FLAGS (\\Deleted))'])),
                             ('uid',
-                             ('FETCH', b'5', '(BODY.PEEK[])'),
+                             ('FETCH', b'20', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'5 (UID 5 BODY[] {541}',
+                              [(b'5 (UID 20 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa ma'
-                                b'rkread live test\r\nDate: Wed, 14 Oct 2026 18:39:42 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xa.markread@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa ma'
+                                b'rkread live test\r\nDate: Mon, 14 Dec 2026 14:13:41 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xa.markread@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('STORE', b'5', '+FLAGS', '(\\Seen)'),
-                             ('OK', [b'5 (UID 5 FLAGS (\\Seen))'])),
+                             ('STORE', b'20', '+FLAGS', '(\\Seen)'),
+                             ('OK', [b'5 (UID 20 FLAGS (\\Seen))'])),
                             ('uid',
-                             ('FETCH', b'6', '(BODY.PEEK[])'),
+                             ('FETCH', b'21', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'6 (UID 6 BODY[] {541}',
+                              [(b'6 (UID 21 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa no'
-                                b'action live test\r\nDate: Wed, 14 Oct 2026 18:39:43 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xa.noaction@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa no'
+                                b'action live test\r\nDate: Mon, 14 Dec 2026 14:13:41 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xa.noaction@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('FETCH', b'7', '(BODY.PEEK[])'),
+                             ('FETCH', b'22', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'7 (UID 7 BODY[] {537}',
+                              [(b'7 (UID 22 BODY[] {537}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa no'
-                                b'rule live test\r\nDate: Wed, 14 Oct 2026 18:39:43 -0600\r\nMessa'
-                                b'ge-ID: <mft2026101418393701d284xa.norule@imap-mail-filter.invali'
-                                b'd>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\nCont'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa no'
+                                b'rule live test\r\nDate: Mon, 14 Dec 2026 14:13:42 -0700\r\nMessa'
+                                b'ge-ID: <mft20261214141336535326xa.norule@imap-mail-filter.invali'
+                                b'd>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\nCont'
                                 b'ent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-Enco'
                                 b'ding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-fi'
                                 b"lter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('FETCH', b'8', '(BODY.PEEK[])'),
+                             ('FETCH', b'23', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'8 (UID 8 BODY[] {543}',
+                              [(b'8 (UID 23 BODY[] {543}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa no'
-                                b'mapping live test\r\nDate: Wed, 14 Oct 2026 18:39:43 -0600\r\nMe'
-                                b'ssage-ID: <mft2026101418393701d284xa.nomapping@imap-mail-filter.'
-                                b'invalid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa no'
+                                b'mapping live test\r\nDate: Mon, 14 Dec 2026 14:13:42 -0700\r\nMe'
+                                b'ssage-ID: <mft20261214141336535326xa.nomapping@imap-mail-filter.'
+                                b'invalid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa'
                                 b'\r\nContent-Type: text/plain; charset="utf-8"\r\nContent-Transfe'
                                 b'r-Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-m'
                                 b"ail-filter's live IMAP tests (imap_tests.py); safe to delete"
                                 b'.\r\n'),
                                b')'])),
                             ('uid',
-                             ('FETCH', b'9', '(BODY.PEEK[])'),
+                             ('FETCH', b'24', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'9 (UID 9 BODY[] {541}',
+                              [(b'9 (UID 24 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xa no'
-                                b'folder live test\r\nDate: Wed, 14 Oct 2026 18:39:44 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xa.nofolder@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xa no'
+                                b'folder live test\r\nDate: Mon, 14 Dec 2026 14:13:43 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xa.nofolder@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('COPY', b'9', '"INBOX.imap-mail-filter-live-tests.does-not-exist"'),
+                             ('COPY', b'24', '"INBOX.imap-mail-filter-live-tests.does-not-exist"'),
                              ('NO',
                               [b"[TRYCREATE] Mailbox doesn't exist: INBOX.imap-mail-filter-live-t"
                                b'ests.does-not-exist (0.001 + 0.000 secs).'])),
                             ('uid',
-                             ('FETCH', b'10', '(BODY.PEEK[])'),
+                             ('FETCH', b'25', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'10 (UID 10 BODY[] {540}',
+                              [(b'10 (UID 25 BODY[] {540}',
                                 b'From: =?utf-8?q?Zo=C3=AB?= Tester <zoe@example.net>\r\nTo: mf-'
                                 b'live-headers@example.com\r\nSubject: [imap-mail-filter testing'
-                                b' only] mft2026101418393701d284\r\n mft2026101418393701d284xa h'
-                                b'eaders live test\r\nDate: Wed, 14 Oct 2026 18:39:44 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xa.headers@imap-mail-filter.inv'
-                                b'alid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xa\r\nC'
+                                b' only] mft20261214141336535326\r\n mft20261214141336535326xa h'
+                                b'eaders live test\r\nDate: Mon, 14 Dec 2026 14:13:43 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xa.headers@imap-mail-filter.inv'
+                                b'alid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xa\r\nC'
                                 b'ontent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-E'
                                 b'ncoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail'
                                 b"-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('STORE', b'10', '+FLAGS', '(\\Seen)'),
-                             ('OK', [b'10 (UID 10 FLAGS (\\Seen))'])),
+                             ('STORE', b'25', '+FLAGS', '(\\Seen)'),
+                             ('OK', [b'10 (UID 25 FLAGS (\\Seen))'])),
+                            ('uid',
+                             ('FETCH', b'26', '(BODY.PEEK[])'),
+                             ('OK',
+                              [(b'11 (UID 26 BODY[] {567}',
+                                b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
+                                b': live-test@example.org\r\nCc: Live Cc <mf-live-cc@example.com'
+                                b'>\r\nSubject: [imap-mail-filter testing only] mft2026121414133'
+                                b'6535326\r\n mft20261214141336535326xa cc live test\r\nDate: Mon,'
+                                b' 14 Dec 2026 14:13:44 -0700\r\nMessage-ID: <mft202612141413365'
+                                b'35326xa.cc@imap-mail-filter.invalid>\r\nX-Imap-Mail-Filter-Tes'
+                                b't: mft20261214141336535326xa\r\nContent-Type: text/plain; char'
+                                b'set="utf-8"\r\nContent-Transfer-Encoding: 7bit\r\nMIME-Version: '
+                                b"1.0\r\n\r\nCreated by imap-mail-filter's live IMAP tests (imap_t"
+                                b'ests.py); safe to delete.\r\n'),
+                               b')'])),
+                            ('uid',
+                             ('STORE', b'26', '+FLAGS', '(\\Seen)'),
+                             ('OK', [b'11 (UID 26 FLAGS (\\Seen))'])),
                             ('expunge', (), ('OK', [b'4', b'3', b'2', b'1']))]},
              {'batch': 'b',
-              'test_run_id': 'mft2026101418393701d284xb',
+              'test_run_id': 'mft20261214141336535326xb',
               'dry_run': False,
               'folders': {'trash': 'INBOX.imap-mail-filter-live-tests.alt-trash'},
               'rules': {'rules': [{'name': 'trashmap',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xb '
+                                   'match': {'subject_contains': 'mft20261214141336535326xb '
                                                                  'trashmap '},
                                    'do': {'trash': True}}]},
               'log': ['[test] Connecting to imap.example.com as user@example.com',
                       '[test] Found 1 unseen messages',
                       "[test] Trash mailbox: 'INBOX.imap-mail-filter-live-tests.alt-trash' "
                       '(folders config)',
-                      "[test] MATCHED #11 RULE='trashmap' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xb trashmap live test' → "
+                      "[test] MATCHED #27 RULE='trashmap' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xb trashmap live test' → "
                       'Trash (INBOX.imap-mail-filter-live-tests.alt-trash)',
                       '[test] Done'],
               'exchanges': [('capability',
@@ -337,60 +361,60 @@
                             ('select',
                              ('"INBOX.imap-mail-filter-live-tests.alt-trash"', True),
                              ('OK', [b'0'])),
-                            ('select', ('INBOX', False), ('OK', [b'7'])),
-                            ('select', ('INBOX', False), ('OK', [b'7'])),
+                            ('select', ('INBOX', False), ('OK', [b'8'])),
+                            ('select', ('INBOX', False), ('OK', [b'8'])),
                             ('uid',
-                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft2026101418393701d284xb"'),
-                             ('OK', [b'11'])),
+                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft20261214141336535326xb"'),
+                             ('OK', [b'27'])),
                             ('uid',
-                             ('FETCH', b'11', '(BODY.PEEK[])'),
+                             ('FETCH', b'27', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'7 (UID 11 BODY[] {541}',
+                              [(b'8 (UID 27 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xb tr'
-                                b'ashmap live test\r\nDate: Wed, 14 Oct 2026 18:39:54 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xb.trashmap@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xb\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xb tr'
+                                b'ashmap live test\r\nDate: Mon, 14 Dec 2026 14:13:53 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xb.trashmap@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xb\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('COPY', b'11', '"INBOX.imap-mail-filter-live-tests.alt-trash"'),
+                             ('COPY', b'27', '"INBOX.imap-mail-filter-live-tests.alt-trash"'),
                              ('OK', [None])),
                             ('uid',
-                             ('STORE', b'11', '+FLAGS', '(\\Deleted)'),
-                             ('OK', [b'7 (UID 11 FLAGS (\\Deleted))'])),
-                            ('expunge', (), ('OK', [b'7']))]},
+                             ('STORE', b'27', '+FLAGS', '(\\Deleted)'),
+                             ('OK', [b'8 (UID 27 FLAGS (\\Deleted))'])),
+                            ('expunge', (), ('OK', [b'8']))]},
              {'batch': 'c',
-              'test_run_id': 'mft2026101418393701d284xc',
+              'test_run_id': 'mft20261214141336535326xc',
               'dry_run': True,
               'folders': {'moved': 'INBOX.imap-mail-filter-live-tests.moved'},
               'rules': {'rules': [{'name': 'drymove',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xc '
+                                   'match': {'subject_contains': 'mft20261214141336535326xc '
                                                                  'drymove '},
                                    'do': {'move': 'moved'}},
                                   {'name': 'drytrash',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xc '
+                                   'match': {'subject_contains': 'mft20261214141336535326xc '
                                                                  'drytrash '},
                                    'do': {'trash': True}},
                                   {'name': 'drydelete',
-                                   'match': {'subject_contains': 'mft2026101418393701d284xc '
+                                   'match': {'subject_contains': 'mft20261214141336535326xc '
                                                                  'drydelete '},
                                    'do': {'delete': True}}]},
               'log': ['[test] Connecting to imap.example.com as user@example.com',
                       '[test] dry_run is true; no changes will be made on the server',
                       '[test] Found 3 unseen messages',
-                      "[test] MATCHED #12 RULE='drymove' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xc drymove live test' → "
+                      "[test] MATCHED #28 RULE='drymove' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xc drymove live test' → "
                       'INBOX.imap-mail-filter-live-tests.moved [DRY_RUN]',
                       "[test] Trash mailbox: 'INBOX.Trash' (server \\Trash)",
-                      "[test] MATCHED #13 RULE='drytrash' SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xc drytrash live test' → "
+                      "[test] MATCHED #29 RULE='drytrash' SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xc drytrash live test' → "
                       'Trash (INBOX.Trash) [DRY_RUN]',
-                      "[test] MATCHED #14 RULE='drydelete' SUBJECT='[imap-mail-filter testing "
-                      'only] mft2026101418393701d284 mft2026101418393701d284xc drydelete live '
+                      "[test] MATCHED #30 RULE='drydelete' SUBJECT='[imap-mail-filter testing "
+                      'only] mft20261214141336535326 mft20261214141336535326xc drydelete live '
                       "test' DELETED [DRY_RUN]",
                       '[test] Done'],
               'exchanges': [('capability',
@@ -413,35 +437,35 @@
                             ('select',
                              ('"INBOX.imap-mail-filter-live-tests.moved"', True),
                              ('OK', [b'2'])),
-                            ('select', ('INBOX', False), ('OK', [b'9'])),
-                            ('select', ('INBOX', False), ('OK', [b'9'])),
+                            ('select', ('INBOX', False), ('OK', [b'10'])),
+                            ('select', ('INBOX', False), ('OK', [b'10'])),
                             ('uid',
-                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft2026101418393701d284xc"'),
-                             ('OK', [b'12 13 14'])),
+                             ('SEARCH', 'UNSEEN', 'SUBJECT', '"mft20261214141336535326xc"'),
+                             ('OK', [b'28 29 30'])),
                             ('uid',
-                             ('FETCH', b'12', '(BODY.PEEK[])'),
+                             ('FETCH', b'28', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'7 (UID 12 BODY[] {539}',
+                              [(b'8 (UID 28 BODY[] {539}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xc dr'
-                                b'ymove live test\r\nDate: Wed, 14 Oct 2026 18:39:57 -0600\r\nMess'
-                                b'age-ID: <mft2026101418393701d284xc.drymove@imap-mail-filter.inva'
-                                b'lid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xc\r\nCo'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xc dr'
+                                b'ymove live test\r\nDate: Mon, 14 Dec 2026 14:13:56 -0700\r\nMess'
+                                b'age-ID: <mft20261214141336535326xc.drymove@imap-mail-filter.inva'
+                                b'lid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xc\r\nCo'
                                 b'ntent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-En'
                                 b'coding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-'
                                 b"filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
                                b')'])),
                             ('uid',
-                             ('FETCH', b'13', '(BODY.PEEK[])'),
+                             ('FETCH', b'29', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'8 (UID 13 BODY[] {541}',
+                              [(b'9 (UID 29 BODY[] {541}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xc dr'
-                                b'ytrash live test\r\nDate: Wed, 14 Oct 2026 18:39:58 -0600\r\nMes'
-                                b'sage-ID: <mft2026101418393701d284xc.drytrash@imap-mail-filter.in'
-                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xc\r\n'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xc dr'
+                                b'ytrash live test\r\nDate: Mon, 14 Dec 2026 14:13:57 -0700\r\nMes'
+                                b'sage-ID: <mft20261214141336535326xc.drytrash@imap-mail-filter.in'
+                                b'valid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xc\r\n'
                                 b'Content-Type: text/plain; charset="utf-8"\r\nContent-Transfer-'
                                 b'Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mai'
                                 b"l-filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),
@@ -462,15 +486,15 @@
                                b'(\\HasNoChildren) "." "Folder-1"',
                                b'(\\HasNoChildren \\Archive) "." "INBOX.Archive"'])),
                             ('uid',
-                             ('FETCH', b'14', '(BODY.PEEK[])'),
+                             ('FETCH', b'30', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'9 (UID 14 BODY[] {543}',
+                              [(b'10 (UID 30 BODY[] {543}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xc dr'
-                                b'ydelete live test\r\nDate: Wed, 14 Oct 2026 18:39:58 -0600\r\nMe'
-                                b'ssage-ID: <mft2026101418393701d284xc.drydelete@imap-mail-filter.'
-                                b'invalid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xc'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xc dr'
+                                b'ydelete live test\r\nDate: Mon, 14 Dec 2026 14:13:57 -0700\r\nMe'
+                                b'ssage-ID: <mft20261214141336535326xc.drydelete@imap-mail-filter.'
+                                b'invalid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xc'
                                 b'\r\nContent-Type: text/plain; charset="utf-8"\r\nContent-Transfe'
                                 b'r-Encoding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-m'
                                 b"ail-filter's live IMAP tests (imap_tests.py); safe to delete"
@@ -483,8 +507,8 @@
               'rules': {'rules': [], 'catch_all': {'move': 'moved'}},
               'log': ['[test] Connecting to imap.example.com as user@example.com',
                       '[test] Found 1 unseen messages',
-                      "[test] IGNORED #15 SUBJECT='[imap-mail-filter testing only] "
-                      "mft2026101418393701d284 mft2026101418393701d284xd ignored live test'",
+                      "[test] IGNORED #31 SUBJECT='[imap-mail-filter testing only] "
+                      "mft20261214141336535326 mft20261214141336535326xd ignored live test'",
                       '[test] Done'],
               'exchanges': [('capability',
                              (),
@@ -506,19 +530,19 @@
                             ('select',
                              ('"INBOX.imap-mail-filter-live-tests.moved"', True),
                              ('OK', [b'2'])),
-                            ('select', ('INBOX', False), ('OK', [b'10'])),
-                            ('select', ('INBOX', False), ('OK', [b'10'])),
-                            ('uid', ('SEARCH', 'UNSEEN'), ('OK', [b'15'])),
+                            ('select', ('INBOX', False), ('OK', [b'11'])),
+                            ('select', ('INBOX', False), ('OK', [b'11'])),
+                            ('uid', ('SEARCH', 'UNSEEN'), ('OK', [b'31'])),
                             ('uid',
-                             ('FETCH', b'15', '(BODY.PEEK[])'),
+                             ('FETCH', b'31', '(BODY.PEEK[])'),
                              ('OK',
-                              [(b'10 (UID 15 BODY[] {539}',
+                              [(b'11 (UID 31 BODY[] {539}',
                                 b'From: imap-mail-filter live test <live-test@example.org>\r\nTo'
                                 b': live-test@example.org\r\nSubject: [imap-mail-filter testing '
-                                b'only] mft2026101418393701d284\r\n mft2026101418393701d284xd ig'
-                                b'nored live test\r\nDate: Wed, 14 Oct 2026 18:40:02 -0600\r\nMess'
-                                b'age-ID: <mft2026101418393701d284xd.ignored@imap-mail-filter.inva'
-                                b'lid>\r\nX-Imap-Mail-Filter-Test: mft2026101418393701d284xd\r\nCo'
+                                b'only] mft20261214141336535326\r\n mft20261214141336535326xd ig'
+                                b'nored live test\r\nDate: Mon, 14 Dec 2026 14:14:01 -0700\r\nMess'
+                                b'age-ID: <mft20261214141336535326xd.ignored@imap-mail-filter.inva'
+                                b'lid>\r\nX-Imap-Mail-Filter-Test: mft20261214141336535326xd\r\nCo'
                                 b'ntent-Type: text/plain; charset="utf-8"\r\nContent-Transfer-En'
                                 b'coding: 7bit\r\nMIME-Version: 1.0\r\n\r\nCreated by imap-mail-'
                                 b"filter's live IMAP tests (imap_tests.py); safe to delete.\r\n"),

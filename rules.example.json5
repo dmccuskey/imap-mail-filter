@@ -7,6 +7,7 @@
   // A single string is treated as a one-item array.
   // Matching is case-insensitive.
   // to_* / to_local_* read the To header only.
+  // any_email_* reads the From, To and Cc headers.
   // Unknown match fields and empty matches stop the run; see docs/rule-reference.md.
 
   "aerospace.biz": {
@@ -48,6 +49,16 @@
         },
         "do": {
           "move": "github_main",
+        },
+      },
+
+      {
+        "name": "Mail with Alice or the support team",
+        "match": {
+          "any_email_is": ["alice@example.com", "support-team@example.com"],
+        },
+        "do": {
+          "move": "people",
         },
       },
     ],
